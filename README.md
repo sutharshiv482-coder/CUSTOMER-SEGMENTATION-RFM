@@ -1,2 +1,6 @@
-# USTOMER-SEGMENTATION-RFM-ANALYSIS
-A real-world data analytics project focused on customer behavior and RFM (Recency, Frequency, Monetary) analysis. Using Python, SQL, Excel, and Power BI, I will identify valuable customer segments, analyze purchasing patterns, uncover retention opportunities, and generate actionable business insights to support data-driven decisions.
+🛒 Customer Segmentation & RFM Analysis
+
+A data-driven customer analytics project using **Python, SQL, Excel, and Power BI** to understand customer purchasing behavior, identify high-value customer segments, and generate actionable insights for targeted marketing, customer retention, and business growth.
+
+---
+

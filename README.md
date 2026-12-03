@@ -34,3 +34,16 @@ This project uses **RFM (Recency, Frequency, Monetary) Analysis** to group custo
 - **Power BI:** Interactive four-page dashboard presenting analytical results.
 
 ---
+
+## 🎯 Business Objective
+
+- Identify the most valuable customers and quantify their revenue contribution.
+- Understand customer purchasing frequency and behaviour.
+- Identify customers who have stopped purchasing.
+- Identify customers at risk of leaving, especially high-spending customers.
+- Determine which customers should receive special offers and which should not.
+- Analyse revenue contribution by customer segment.
+- Support targeted marketing and customer retention strategies instead of one-size-fits-all campaigns.
+- Provide a basis for improving customer lifetime value.
+
+---

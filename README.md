@@ -55,7 +55,7 @@ This project uses **RFM (Recency, Frequency, Monetary) Analysis** to group custo
 | Source | Synthetic dataset generated for this project |
 | Period | 1 Jan 2024 – 31 Dec 2025 |
 | Raw Rows | 12,197 |
-| Rows After Removing Duplicates | 12,067 |
+| Rows Duplicates | 130 |
 | Columns | 18 |
 | Unique Customers | 2,000 |
 | Unique Orders | [FILL: unique Order_ID count after cleaning] |
@@ -67,5 +67,30 @@ This project uses **RFM (Recency, Frequency, Monetary) Analysis** to group custo
 For example, an order containing three products has three rows with the same `Order_ID`.
 
 All order and customer counts are calculated using distinct IDs (`nunique()`), never simple row counts.
+
+---
+
+## 📖 Data Dictionary
+
+| Column | Description |
+|---|---|
+| Customer_ID | Unique customer code (CUST0001...) |
+| Customer_Name | Customer's full name |
+| Gender | Male / Female |
+| Age | Customer age in years |
+| City | Customer city |
+| State | Customer state |
+| Registration_Date | Date the customer registered |
+| Order_ID | Order code (ORD100001...) |
+| Order_Date | Date of purchase |
+| Product_ID | Product code (PRD1001...) |
+| Product_Category | One of eight product categories |
+| Product_Name | Purchased product name |
+| Quantity | Number of units purchased |
+| Unit_Price_INR | Price per unit in Indian Rupees |
+| Discount | Discount percentage (10 = 10%) |
+| Payment_Method | UPI, cards, net banking, COD, wallet |
+| Order_Status | Delivered, Cancelled, Returned, Shipped |
+| Total_Amount | Quantity × Unit Price × (1 − Discount/100) |
 
 ---

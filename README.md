@@ -47,3 +47,25 @@ This project uses **RFM (Recency, Frequency, Monetary) Analysis** to group custo
 - Provide a basis for improving customer lifetime value.
 
 ---
+
+## 📁 Dataset
+
+| Property | Value |
+|---|---|
+| Source | Synthetic dataset generated for this project |
+| Period | 1 Jan 2024 – 31 Dec 2025 |
+| Raw Rows | 12,197 |
+| Rows After Removing Duplicates | 12,067 |
+| Columns | 18 |
+| Unique Customers | 2,000 |
+| Unique Orders | [FILL: unique Order_ID count after cleaning] |
+| Product Categories | 8 |
+| Cities | 22 |
+
+**Important:** Each row represents one product line within an order, not one complete order or one customer.
+
+For example, an order containing three products has three rows with the same `Order_ID`.
+
+All order and customer counts are calculated using distinct IDs (`nunique()`), never simple row counts.
+
+---

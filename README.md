@@ -55,7 +55,7 @@ This project uses **RFM (Recency, Frequency, Monetary) Analysis** to group custo
 | Source | Synthetic dataset generated for this project |
 | Period | 1 Jan 2024 – 31 Dec 2025 |
 | Raw Rows | 12,197 |
-| Rows Duplicates | 130 |
+| Rows After Removing Duplicates | 12,067 |
 | Columns | 18 |
 | Unique Customers | 2,000 |
 | Unique Orders | [FILL: unique Order_ID count after cleaning] |
@@ -92,5 +92,20 @@ All order and customer counts are calculated using distinct IDs (`nunique()`), n
 | Payment_Method | UPI, cards, net banking, COD, wallet |
 | Order_Status | Delivered, Cancelled, Returned, Shipped |
 | Total_Amount | Quantity × Unit Price × (1 − Discount/100) |
+
+---
+
+## ❓ Business Questions
+
+1. Who are DesiKart's most valuable customers?
+2. Which customers purchase frequently?
+3. Which customers have stopped purchasing?
+4. Which customers are at risk of leaving?
+5. Which segments generate the most revenue, and what percentage of customers do they represent?
+6. Which customers should receive special offers?
+7. How much revenue is associated with at-risk and lost customers?
+8. What percentage of customers purchase only once, and what does this mean for the business?
+9. How do sales vary by month, product category, and city?
+10. How can customer retention and customer lifetime value be improved?
 
 ---

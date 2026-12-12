@@ -109,3 +109,42 @@ All order and customer counts are calculated using distinct IDs (`nunique()`), n
 10. How can customer retention and customer lifetime value be improved?
 
 ---
+
+# 🔄 Project Workflow
+ 
+```text
+1. Business Understanding
+          ↓
+2. Data Understanding & Quality Audit
+          ↓
+3. Data Cleaning (Pandas)
+          ↓
+4. Exploratory Data Analysis
+          ↓
+5. RFM Calculation
+          ↓
+6. Customer Segmentation
+          ↓
+7. SQL Business Analysis
+          ↓
+8. Excel Reporting
+          ↓
+9. Power BI Dashboard
+          ↓
+10. Insights & Recommendations
+```
+ 
+---
+ 
+# 1️⃣ Business Understanding
+ 
+The business requirement was translated into analytical questions, stakeholders and expected outcomes.
+ 
+| Stakeholder | Business Requirement |
+|---|---|
+| CMO | Identify which customers to target and which campaigns to use |
+| CRM / Retention team | Identify which customers should be contacted first |
+| Category Heads | Understand which product categories attract repeat buyers |
+| CEO / CFO | Understand revenue concentration and customer retention impact |
+ 
+---

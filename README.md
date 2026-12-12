@@ -138,7 +138,7 @@ All order and customer counts are calculated using distinct IDs (`nunique()`), n
  
 # 1️⃣ Business Understanding
  
-The business requirement was translated into analytical questions, stakeholders and expected outcomes.
+The business requirements were translated into analytical questions, stakeholder needs, and expected outcomes.
  
 | Stakeholder | Business Requirement |
 |---|---|
@@ -146,5 +146,70 @@ The business requirement was translated into analytical questions, stakeholders 
 | CRM / Retention team | Identify which customers should be contacted first |
 | Category Heads | Understand which product categories attract repeat buyers |
 | CEO / CFO | Understand revenue concentration and customer retention impact |
+ 
+---
+
+# 2️⃣ Data Understanding & Quality Audit
+ 
+The raw dataset was inspected **before cleaning**. Every data-quality issue was documented in a data-quality log along with its proposed correction.
+ 
+| Problem | Column(s) | Issue Type | Result / Cleaning Action |
+|---|---|---|---|
+| Exact duplicate rows | All | Duplicate | 130 duplicates identified and removed, keeping the first occurrence |
+| Extra spaces / lowercase IDs | Customer_ID | Inconsistent | 70 values standardised using strip and uppercase; unique customers reduced from 2,029 to 2,000 |
+| Missing values | Customer_Name, Gender, Age, City, Payment_Method | Missing | 25 / 241 / 362 / 181 / 120 missing values; not guessed in the analysis file |
+| Missing dates | Order_Date | Missing | 20 blank dates; 8 recovered from other rows of the same order, while 12 remained blank |
+| Mixed spellings & case | Gender, City, Payment_Method, Order_Status | Inconsistent | Standardised using mapping dictionaries (e.g., Bombay → Mumbai, COD → Cash on Delivery) |
+| State abbreviations and wrong states | State | Inconsistent / invalid | Abbreviations standardised and State re-derived from City, which was treated as the reliable column |
+| Currency symbols and commas | Total_Amount | Wrong data type | Removed ₹ formatting from 12 values and converted the column to numeric |
+| Mixed date formats | Order_Date, Registration_Date | Inconsistent | Parsed using explicit date formats without guessing ambiguous dates (e.g., 03/04/2024) |
+| Impossible ages (−5, 0, 150, 999) | Age | Invalid | 25 invalid values set to blank |
+| Zero / negative / extreme quantity | Quantity | Invalid / outlier | 19 invalid values identified; all 19 recovered using stored totals |
+| Zero / extreme prices | Unit_Price_INR | Invalid / outlier | 6 prices replaced using the median price of the same product |
+| Invalid discounts (negative, ≥100, 0.25) | Discount | Invalid | 10 invalid values identified; all 10 recovered using stored totals |
+| Total ≠ Quantity × Price × (1 − Discount) | Total_Amount | Invalid | 181 incorrect totals identified with clean multipliers (×0.1, ×0.5, ×1.18, ×1.5, ×2.0); 202 totals recalculated in total, including 15 missing totals |
+| Registration date after first order | Registration_Date | Logical error | 40 rows identified; order date trusted, registration date corrected, and issue flagged |
+ 
+> **🔎 Data Auditability:** Every correction is recorded in a corresponding Flag_* column. The original Total_Amount is retained so that changes can be traced and audited.
+ 
+---
+
+# 3️⃣ Data Cleaning Using Python (Pandas)
+
+ Python and Pandas were used to clean, validate, and prepare the dataset for further analysis.
+ 
+**Key Cleaning Principles:**
+ 
+- **Raw data protection:** The original raw file is never edited. All operations are performed on a separate copy, and the cleaned output is saved separately.
+- **Reproducible pipeline:** The complete cleaning process is maintained in one script, clean_data.py, which runs from beginning to end and produces consistent results.
+- **Input validation:** A safety check warns if the input file does not contain the original 12,197 rows.
+- **Data validation:** Every cleaning step is checked by comparing counts before and after processing. For example, mappings are checked to ensure they do not introduce new missing values.
+- **No invented values:** Unknown values, such as age and gender, remain blank in the analysis file rather than being guessed.
+- **Context-based outlier treatment:** Outliers are evaluated using business context. For example, product prices are compared with the median price of the same product instead of applying one global IQR rule that could incorrectly flag normal purchases of two or three units.
+
+ **Cleaning Results:**
+ 
+| Metric | Result |
+|---|---|
+| Raw rows | 12,197 |
+| Exact duplicates removed | 130 |
+| Cleaned rows | 12,067 |
+| Unique customers | 2,000 |
+| Unique orders | 8,273 |
+ 
+**Business Assumptions:**
+
+ The following assumptions were documented and applied during analysis:
+ 
+1. **Order Status:** Complete is treated as Delivered.
+2. **Revenue Calculation:** Revenue includes Delivered and Shipped orders.
+3. **Cancelled Orders:** Excluded from revenue calculations (6.1% of order lines).
+4. **Returned Orders:** Excluded from revenue calculations (5.8% of order lines).
+5. **Shipped Orders:** Included so that recent buyers are not incorrectly classified as inactive.
+6. **Missing Order Dates:** The 12 rows without an order date are excluded from revenue and RFM calculations because assigning an estimated date could distort Recency.
+7. **Maximum Valid Discount:** 90% was used as the validation limit; the highest valid discount in the dataset is 30%.
+8. **Display File:** A separate display-only file uses Unknown labels and estimated values for charts. All KPIs and RFM calculations use the strict cleaned analysis file.
+
+
  
 ---

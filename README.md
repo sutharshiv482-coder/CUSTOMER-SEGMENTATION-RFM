@@ -1,20 +1,17 @@
-# 🛒 Customer Segmentation & RFM Analysis — DesiKart
-### Indian E-Commerce Analytics Project
-
-An end-to-end customer analytics project using **Python, SQL, Excel, and Power BI** to identify DesiKart's most valuable customers, detect customers who are drifting away, and recommend targeted marketing and customer retention strategies.
-
-> ⚠️ **Dataset Disclaimer:** DesiKart is a fictional company, and the dataset is synthetic, generated for learning and portfolio purposes. It is designed to represent realistic Indian e-commerce data, including data-quality problems. All findings describe this dataset, not a real business.
+# 🛒 Customer Segmentation & RFM Analysis — DesiKart (Indian E-Commerce)
+ 
+End-to-end customer analytics project using **Python, SQL, Excel and Power BI** to find DesiKart's most valuable customers, spot customers who are drifting away, and recommend retention and marketing actions for each customer group.
+ 
+> ⚠️ **Note on data:** DesiKart is a fictional company and the dataset is **synthetic** (generated for learning and portfolio purposes). It was designed to behave like real Indian e-commerce data, including realistic data-quality problems. Findings describe this dataset, not a real business.
 
 ---
 
 ## 📊 Project Overview
-
-DesiKart is a Bengaluru-based online marketplace selling electronics, fashion, home & kitchen, beauty, groceries, books, sports, and toys across 22 Indian cities.
-
-The company's revenue growth is slowing while advertising costs are increasing. Currently, all customers receive similar discounts and marketing emails, regardless of their purchasing behaviour.
-
-This project uses **RFM (Recency, Frequency, Monetary) Analysis** to group customers into 10 behaviour-based segments:
-
+ 
+DesiKart is a Bengaluru-based online marketplace selling electronics, fashion, home & kitchen, beauty, groceries, books, sports and toys across 22 Indian cities. Growth is flat while advertising costs rise, and every customer gets the same discounts and emails.
+ 
+This project uses **RFM (Recency, Frequency, Monetary) analysis** to group **1,915 active customers** into 10 behaviour-based segments:
+ 
 - 👑 Champions
 - 💎 Loyal Customers
 - 🌱 Potential Loyalists
@@ -25,27 +22,21 @@ This project uses **RFM (Recency, Frequency, Monetary) Analysis** to group custo
 - 🚨 Cannot Lose Them
 - 💤 Hibernating
 - 🔻 Lost Customers
-
-**Tools and Responsibilities:**
-
-- **Python (Pandas):** Data cleaning, exploratory data analysis (EDA), RFM calculation, and customer segmentation.
-- **SQL:** Business analysis and answering company-level business questions.
-- **Excel:** Pivot-based analysis and reporting.
-- **Power BI:** Interactive four-page dashboard presenting analytical results.
-
+ 
+**Python (Pandas)** handles data cleaning, EDA, RFM calculation and segmentation. **SQL** answers company-level business questions. **Excel** supports pivot-based reporting. **Power BI** presents the results in an interactive 4-page dashboard.
+ 
 ---
 
 ## 🎯 Business Objective
-
-- Identify the most valuable customers and quantify their revenue contribution.
-- Understand customer purchasing frequency and behaviour.
-- Identify customers who have stopped purchasing.
-- Identify customers at risk of leaving, especially high-spending customers.
-- Determine which customers should receive special offers and which should not.
-- Analyse revenue contribution by customer segment.
-- Support targeted marketing and customer retention strategies instead of one-size-fits-all campaigns.
+ 
+- Identify the most valuable customers and quantify their revenue share.
+- Understand who buys often and who has stopped buying.
+- Identify customers at risk of leaving, especially high-spending ones.
+- Decide which customers should receive special offers (and which should not).
+- Analyze revenue contribution by customer segment.
+- Support targeted marketing and retention strategies instead of one-size-fits-all campaigns.
 - Provide a basis for improving customer lifetime value.
-
+ 
 ---
 
 ## 📁 Dataset

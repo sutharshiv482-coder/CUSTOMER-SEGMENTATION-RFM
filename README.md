@@ -270,6 +270,69 @@ A relatively small group of customers contributes a large share of total revenue
 |---|---|---|
 | Top 10% | 191 | 43.8% |
 | Top 20% | 383 | 63.8% |
+
+ Revenue is concentrated among top customers, although the distribution does not follow a textbook 80/20 pattern.
  
 ---
  
+### One-Time Buyers
+
+| Metric | Result |
+|---|---|
+| One-Time Buyers | 623 |
+| Share of Customers | 32.5% |
+| Share of Revenue | 7.2% |
+
+A significant proportion of customers purchased only once, highlighting an opportunity to improve repeat purchasing and customer retention.
+
+---
+
+# 6️⃣ Customer Segmentation
+ 
+Customers are classified into 10 segments based on their **Recency (R) and Frequency (F)** scores.
+
+The segmentation follows a priority-based approach: **the first matching rule determines the customer's segment.** Therefore, the order of the rules is important.
+
+### Segmentation Rules
+
+| Priority | RFM Condition | Customer Segment |
+|---|---|---|
+| 1 | R ≥ 4 and F ≥ 4 | 👑 Champions |
+| 2 | R = 1 and F ≥ 4 | 🚨 Cannot Lose Them |
+| 3 | R ≤ 2 and F ≥ 3 | ⚠️ At Risk |
+| 4 | R ≥ 3 and F ≥ 3 | 💎 Loyal Customers |
+| 5 | R ≥ 4 and F = 1 | 🆕 Recent Customers |
+| 6 | R ≥ 3 and F = 2 | 🌱 Potential Loyalists |
+| 7 | R = 3 and F = 1 | ✨ Promising |
+| 8 | R = 2 and F = 2 | 🔔 Customers Needing Attention |
+| 9 | R = 1 and F = 1 | 🔻 Lost Customers |
+| 10 | Everything else | 💤 Hibernating |
+ 
+### Customer Segment Summary
+
+The following table presents the number of customers, revenue contribution, average spending, purchase frequency, and average recency for each segment.
+ 
+| Segment | Customers | % of Customers | Revenue (₹) | % of Revenue | Avg spend (₹) | Avg Orders | Avg Recency (Days) |
+|---|---|---|---|---|---|---|---|
+| 👑 Champions | 309 | 16.1 | 68,74,211 | 44.4 | 22,247 | 9.4 | 31 |
+| 💎 Loyal Customers | 343 | 17.9 | 37,12,500 | 24.0 | 10,824 | 5.2 | 119 |
+| ⚠️ At Risk | 284 | 14.8 | 25,02,157 | 16.2 | 8,810 | 4.5 | 438 |
+| 🌱 Potential Loyalists | 202 | 10.5 | 7,42,407 | 4.8 | 3,675 | 2.0 | 63 |
+| 💤 Hibernating | 294 | 15.4 | 6,52,764 | 4.2 | 2,220 | 1.4 | 446 |
+| 🆕 Recent Customers | 180 | 9.4 | 3,94,464 | 2.5 | 2,192 | 1.0 | 44 |
+| 🔻 Lost Customers | 140 | 7.3 | 2,48,704 | 1.6 | 1,777 | 1.0 | 599 |
+| ✨ Promising | 115 | 6.0 | 1,95,149 | 1.3 | 1,697 | 1.0 | 140 |
+| 🔔 Customers Needing Attention | 47 | 2.5 | 1,47,165 | 1.0 | 3,131 | 2.0 | 392 |
+| 🚨 Cannot Lose Them | 1 | 0.1 | 13,116 | 0.1 | 13,116 | 5.0 | 480 |
+ 
+> **Key Observation:**
+
+The **Champions** segment contributes the largest share of revenue, generating **44.4% of total revenue** from just **16.1% of customers.**
+
+The **At Risk** segment represents another important business concern, contributing **16.2% of revenue.** These customers have previously purchased frequently but have not purchased recently.
+
+The **Cannot Lose Them** segment contains only one customer. This segment requires both a Recency score of 1 (approximately 14 or more months without purchasing) and a high Frequency score. Most valuable inactive customers in this dataset are classified under **At Risk** instead.
+
+These results highlight the importance of protecting high-value customers and prioritising retention efforts.
+ 
+---

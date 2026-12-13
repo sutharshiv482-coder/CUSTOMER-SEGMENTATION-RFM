@@ -204,3 +204,72 @@ The raw dataset was inspected **before cleaning**. Every data-quality issue was 
 
  
 ---
+
+# 4️⃣ Exploratory Data Analysis
+
+ Exploratory Data Analysis was performed to understand revenue performance, customer behaviour, product categories, geographical performance, seasonality, and customer concentration.
+
+### Headline KPIs
+
+Based on Delivered and Shipped orders.
+ 
+| KPI | Value |
+|---|---|
+| Total Revenue | ₹1,54,82,638 |
+| Total Orders | 7,290 |
+| Active Customers | 1,915 |
+| Average Order Value | ₹2,123.82 |
+| Repeat Customer Rate | 67.47% |
+ 
+### Revenue by Product Category
+ 
+| Product Category | Revenue Share |
+|---|---|
+| Electronics | 40.5% |
+| Home & Kitchen | 17.4% |
+| Fashion | 16.8% |
+| Sports & Fitness | 6.5% |
+| Beauty & Personal Care | 6.4% |
+| Groceries | 6.3% |
+| Toys & Games | 3.6% |
+| Books & Stationery | 2.4% |
+ 
+> **Note:** Orders and customers across categories cannot be added together because a single order or customer can appear in multiple product categories.
+ 
+### Top Cities by Revenue
+
+| City | Revenue Share |
+|---|---|
+| Mumbai | 13.2% |
+| Delhi | 11.8% |
+| Bengaluru | 9.3% |
+ 
+### Seasonality Analysis
+
+Revenue peaks during **October and November**, corresponding to the festive season.
+
+- October and November together contributed **26.6% of 2024 revenue.**
+- The same two months contributed **29.5% of 2025 revenue.**
+- If revenue were distributed evenly across the year, two months would account for approximately 16.7%.
+- November 2025 recorded the highest monthly revenue at **₹12.33 lakh.**
+- March 2025 recorded the lowest monthly revenue at **₹3.83 lakh.**
+- The highest month generated approximately **3.2 times** the revenue of the lowest month.
+ 
+### Year-over-Year Revenue
+
+| Year | Revenue |
+|---|---|
+| 2024 | ₹77.37 lakh |
+| 2025 | ₹77.46 lakh |
+
+### Customer Revenue Concentration
+
+A relatively small group of customers contributes a large share of total revenue.
+
+| Customer Group | Customers | Revenue Share |
+|---|---|---|
+| Top 10% | 191 | 43.8% |
+| Top 20% | 383 | 63.8% |
+ 
+---
+ 

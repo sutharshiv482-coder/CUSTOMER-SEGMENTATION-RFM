@@ -92,12 +92,12 @@ All order and customer counts are calculated using distinct IDs (`nunique()`), n
 2. Which customers purchase frequently?
 3. Which customers have stopped purchasing?
 4. Which customers are at risk of leaving?
-5. Which segments generate the most revenue, and what percentage of customers do they represent?
+5. Which segments generate the most revenue, and what share of customers are they?
 6. Which customers should receive special offers?
-7. How much revenue is associated with at-risk and lost customers?
-8. What percentage of customers purchase only once, and what does this mean for the business?
-9. How do sales vary by month, product category, and city?
-10. How can customer retention and customer lifetime value be improved?
+7. How much revenue is tied up in at-risk and lost customers?
+8. What share of customers buy only once, and what does that cost the business?
+9. How do sales vary by month, product category and city?
+10. How can retention be improved and customer lifetime value increased?
 
 ---
 
@@ -112,17 +112,13 @@ All order and customer counts are calculated using distinct IDs (`nunique()`), n
           ↓
 4. Exploratory Data Analysis
           ↓
-5. RFM Calculation
+5. RFM Calculation & Segmentation
           ↓
-6. Customer Segmentation
+6. SQL Business Analysis (25 questions)
           ↓
-7. SQL Business Analysis
+7. Power BI Dashboard
           ↓
-8. Excel Reporting
-          ↓
-9. Power BI Dashboard
-          ↓
-10. Insights & Recommendations
+8. Insights & Recommendations
 ```
  
 ---
@@ -334,5 +330,32 @@ The **At Risk** segment represents another important business concern, contribut
 The **Cannot Lose Them** segment contains only one customer. This segment requires both a Recency score of 1 (approximately 14 or more months without purchasing) and a high Frequency score. Most valuable inactive customers in this dataset are classified under **At Risk** instead.
 
 These results highlight the importance of protecting high-value customers and prioritising retention efforts.
+ 
+---
+
+# 7️⃣ SQL Business Analysis (PostgreSQL)
+ 
+25 business questions were answered in five levels. The full query file with expected results is in [`/sql/desikart_sql_queries.sql`](sql/desikart_sql_queries.sql).
+ 
+| Level | Skills | Questions |
+|---|---|---|
+| 1. Basics | `SELECT`, `WHERE`, `GROUP BY`, `ORDER BY`, `COALESCE` | Orders per status, top cities, revenue by category, top customers, payment methods |
+| 2. Logic and joins | `CASE WHEN`, `JOIN`, `LEFT JOIN`, `HAVING`, subqueries | Buyer types, what Champions buy, discount per segment, customers who never completed an order |
+| 3. CTEs and dates | `WITH`, `TO_CHAR`, percentages | Top customers with segment, monthly revenue, revenue share by state |
+| 4. Window functions | `LAG`, `ROW_NUMBER`, `RANK`, running `SUM() OVER` | Month-over-month growth, top 3 customers per segment, running total, days between orders, best category per city |
+| 5. Business decisions | Combined techniques | Churn list, At Risk priority list, cancellation and return rates, cohort repeat rate, festive share, AOV by discount band |
+ 
+**Data reconciliation:** every query uses the same valid-order rule (`Delivered` and `Shipped`, order date not null), and category, state and monthly totals were checked against the total revenue of ₹1,54,82,638.20. A join that multiplied rows was caught this way during development.
+ 
+**Findings from SQL:**
+ 
+- Customers who reorder do so after about **120 days** on average (1,292 customers with two or more orders).
+- **585 customers** bought in 2024 but not in 2025, worth ₹21.4 lakh of 2024 revenue.
+- Orders with **no discount average ₹2,302**; orders with a 30% discount average ₹1,755. Deeper discounts did not increase order value in this data.
+- Champions receive an average discount of **11.6%**, about the same as other segments, so the best customers get no special treatment today.
+- Revenue in October 2025 was about **2.5×** September 2025 (festive effect).
+- **85 customers** only ever cancelled or returned their orders and have no valid order.
+- Toys & Games has the highest return rate (**6.8%**); Beauty and Groceries are lowest (4.5% and 4.9%).
+- Older registration cohorts repeat more (91.5% for 2023-Q4 registrations against about 28–34% for 2025). Part of this is only because older customers had more time to reorder.
  
 ---

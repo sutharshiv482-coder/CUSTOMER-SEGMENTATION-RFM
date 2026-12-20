@@ -335,7 +335,7 @@ These results highlight the importance of protecting high-value customers and pr
 
 # 7️⃣ SQL Business Analysis (PostgreSQL)
  
-25 business questions were answered in five levels. The full query file with expected results is in [`/sql/desikart_sql_queries.sql`](sql/desikart_sql_queries.sql).
+25 business questions were answered in five levels. The full query file with expected results is in [https://github.com/sutharshiv482-coder/CUSTOMER-SEGMENTATION-RFM/blob/main/desikart_sql_queries.sql](sql/desikart_sql_queries.sql).
  
 | Level | Skills | Questions |
 |---|---|---|

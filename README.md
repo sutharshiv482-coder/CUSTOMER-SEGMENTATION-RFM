@@ -378,7 +378,7 @@ A one-page interactive dashboard built with Power Query, DAX measures and a rela
  
 **Data and measures:** the import file is `desikart_powerbi_ready.csv`, filtered to `Is_Valid_Order = 1` (Delivered or Shipped, with an order date). Measures use `DISTINCTCOUNT` for orders and customers because one order has several product lines.
  
-**Validation:** with no slicers selected the cards show ₹1.55 Cr, 1,915 customers, 7,290 orders, ₹2,124 AOV and 67.5% repeat rate. With Year = 2025 and Segment = Champions the dashboard shows ₹42.87 lakh, 309 customers, 1,844 orders, ₹2,325 AOV and 98.7% repeat rate, which matches an independent calculation in Python.
+**Validation:** with no slicers selected the cards show ₹1.55 Cr, 1,916 customers, 7,301 orders, ₹2,122 AOV and 67.5% repeat rate. With Year = 2025 and Segment = Champions the dashboard shows ₹42.87 lakh, 309 customers, 1,844 orders, ₹2,325 AOV and 98.7% repeat rate, which matches an independent calculation in Python.
  
 **Design choices:** two colours (navy and orange, with orange reserved for the At Risk action list), finding-style chart titles and a footnote stating the valid-order rule and the RFM date.
  

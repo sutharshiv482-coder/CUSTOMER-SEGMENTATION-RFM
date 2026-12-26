@@ -359,3 +359,28 @@ These results highlight the importance of protecting high-value customers and pr
 - Older registration cohorts repeat more (91.5% for 2023-Q4 registrations against about 28–34% for 2025). Part of this is only because older customers had more time to reorder.
  
 ---
+
+# 8️⃣ Power BI Dashboard
+ 
+A one-page interactive dashboard built with Power Query, DAX measures and a relationship between the RFM table and the sales table on `Customer_ID`.
+ 
+![DesiKart Dashboard](https://github.com/sutharshiv482-coder/CUSTOMER-SEGMENTATION-RFM/blob/main/Dashboard_Image.png?raw=true)
+ 
+| Area | Content |
+|---|---|
+| KPI cards | Revenue, customers, orders, average order value, repeat rate |
+| Slicers | Year, RFM segment, product category |
+| Trend | Monthly revenue line chart |
+| Segmentation | Customers by segment, revenue share by segment |
+| Product | Revenue by category |
+| Action list | Top 5 Champions (retain) and top 5 At Risk customers (win back) ranked by spend |
+| Takeaways | Three key findings |
+ 
+**Data and measures:** the import file is `desikart_powerbi_ready.csv`, filtered to `Is_Valid_Order = 1` (Delivered or Shipped, with an order date). Measures use `DISTINCTCOUNT` for orders and customers because one order has several product lines.
+ 
+**Validation:** with no slicers selected the cards show ₹1.55 Cr, 1,915 customers, 7,290 orders, ₹2,124 AOV and 67.5% repeat rate. With Year = 2025 and Segment = Champions the dashboard shows ₹42.87 lakh, 309 customers, 1,844 orders, ₹2,325 AOV and 98.7% repeat rate, which matches an independent calculation in Python.
+ 
+**Design choices:** two colours (navy and orange, with orange reserved for the At Risk action list), finding-style chart titles and a footnote stating the valid-order rule and the RFM date.
+ 
+---
+

@@ -442,3 +442,110 @@ Orders without a discount are worth more than orders with deep discounts, and Ch
 - Reduce dependence on Electronics by cross-selling Home & Kitchen and Fashion to Champions.
  
 ---
+
+# 📈 Business Impact
+ 
+**Illustrative estimate (assumption-based):** At Risk customers hold ₹25.0 lakh of historical revenue. If 10% of them are reactivated and repeat their historical spending over a comparable period, about **₹2.5 lakh** of revenue is recovered. The 585 customers who bought in 2024 but not in 2025 follow the same logic. Estimates should always show their assumptions.
+ 
+---
+ 
+# 🛠️ Technology Stack
+ 
+| Tool | Purpose |
+|---|---|
+| **Python (Pandas, Matplotlib)** | Cleaning, EDA, RFM calculation, segmentation |
+| **PostgreSQL** | 25 business queries with CTEs and window functions |
+| **Power BI (Power Query, DAX)** | Interactive dashboard |
+| **Excel** | First-pass data inspection |
+| **Jupyter Notebook** | Analysis workflow |
+| **Git & GitHub** | Version control and portfolio |
+ 
+---
+
+# 📂 Repository Structure
+ 
+```text
+Customer-Segmentation-RFM-Analysis/
+│
+├── data/
+│   ├── raw/                  # desikart_transactions.csv (never edited)
+│   ├── cleaned/              # desikart_transactions_cleaned.csv, rfm_customers.csv
+│   └── powerbi/              # desikart_transactions_cleaned.csv
+├── sql_data/                 # desikart_transactions_cleaned.csv, rfm_customers.csv (database imports)
+├── scripts/
+│   ├── Cleaning_customer_segmentation.py
+│   └── desikart_sql_queries.py
+├── sql/
+│   └── desikart_sql_queries.sql
+├── powerbi/                  # DesiKart customber Dashboard .pbix
+├── images/                   # Dashboard_Image.png
+└── README.md
+```
+ 
+---
+ 
+# ▶️ How to Reproduce
+ 
+```bash
+git clone https://github.com/sutharshiv482-coder/Customer-Segmentation-RFM-Analysis.git
+cd Customer-Segmentation-RFM-Analysis
+pip install pandas numpy matplotlib
+python scripts/clean_data.py       # raw -> cleaned/desikart_transactions_cleaned.csv
+python scripts/rfm_analysis.py     # cleaned -> cleaned/rfm_customers.csv
+```
+ 
+**SQL:** run the `CREATE TABLE` statements at the top of `sql/desikart_sql_queries.sql`, import `sql_data/desikart_transactions.csv` into `customer_orders` and `sql_data/rfm_customers.csv` into `customer_rfm`, then run the validation query before the 25 questions.
+ 
+**Power BI:** import `data/powerbi/desikart_transactions_cleaned.csv` and `sql_data/rfm_customers.csv`, filter `Is_Valid_Order = 1`, and relate the two tables on `Customer_ID`.
+ 
+Never open and save the raw CSV in Excel, which can silently change date formats.
+ 
+---
+
+# ⚠️ Limitations
+ 
+- Synthetic data: patterns reflect how the data was generated, not real customer behaviour.
+- No cost or margin data, so **profit** and loss-making customers cannot be analysed, only revenue.
+- Two years of data limits detection of long-term churn.
+- RFM does not include product mix, discount sensitivity or marketing channel.
+- Segment thresholds are quintile-based and relative to this customer base.
+- The "Cannot Lose Them" segment is almost empty (1 customer) under these rules.
+ 
+---
+ 
+# 🚀 Future Improvements
+ 
+- Add margin data to move from revenue-based to profit-based segmentation.
+- Redefine "Cannot Lose Them" using the Monetary score (for example R ≤ 2, F ≥ 4, M ≥ 4).
+- Predict churn with a simple model (logistic regression) using RFM features.
+- Compute customer lifetime value (CLV).
+- Measure campaign impact with A/B testing.
+- Automate refresh with a scheduled pipeline.
+ 
+---
+ 
+# 🧠 Skills Demonstrated
+ 
+- Customer Segmentation and RFM Analysis
+- Data Cleaning and Data Quality Auditing
+- Exploratory Data Analysis
+- Python (Pandas)
+- SQL (PostgreSQL): CTEs, window functions, joins
+- Power BI (Power Query, data modelling, DAX)
+- KPI Design and Dashboard Storytelling
+- Business Problem Solving and Recommendations
+- Documentation and Reproducible Workflow
+ 
+---
+ 
+# 👨‍💻 Author
+ 
+**Shiv Suthar**
+ 
+- GitHub: [sutharshiv482-coder](https://github.com/sutharshiv482-coder)
+- LinkedIn: [add your LinkedIn URL](https://www.linkedin.com/in/shiv-suthar-06777a344/)
+- Email: sutharshiv482@gmail.com
+ 
+---
+ 
+⭐ If you found this project useful, consider giving it a Star on GitHub!

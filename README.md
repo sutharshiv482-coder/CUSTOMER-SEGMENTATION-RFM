@@ -543,7 +543,7 @@ Never open and save the raw CSV in Excel, which can silently change date formats
 **Shiv Suthar**
  
 - GitHub: [sutharshiv482-coder](https://github.com/sutharshiv482-coder)
-- LinkedIn: [add your LinkedIn URL](https://www.linkedin.com/in/shiv-suthar-06777a344/)
+- LinkedIn: [Shiv Suthar | Linkedin](https://www.linkedin.com/in/shiv-suthar-06777a344/)
 - Email: sutharshiv482@gmail.com
  
 ---

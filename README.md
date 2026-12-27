@@ -384,3 +384,36 @@ A one-page interactive dashboard built with Power Query, DAX measures and a rela
  
 ---
 
+# 📈 Key Business Insights
+ 
+### 👑 1. Champions generate almost half of revenue
+309 customers (16.1%) generate **44.4%** of revenue (₹68.7 lakh). Their average spend (₹22,247) is about **2.8×** the average customer. Losing one Champion costs far more than losing a one-time buyer.
+ 
+### 💎 2. Champions and Loyal Customers drive the business
+Together they are **34% of customers but 68.4% of revenue**. Protecting these two segments is the first retention priority.
+ 
+### 📊 3. Revenue is concentrated, but not 80/20
+The top 10% of customers produce 43.8% of revenue and the top 20% produce 63.8%. Marketing spend should favour high-value customers, but the long tail still matters.
+ 
+### ⚠️ 4. Revenue at risk
+At Risk customers (284, 14.8%) hold **₹25.0 lakh (16.2%)** of historical revenue and have not purchased for **438 days on average**. They were previously active buyers, which makes them the best win-back target.
+ 
+### 💤 5. Inactive customers carry little revenue
+Hibernating and Lost customers are 434 customers (22.7%) but only **5.8% of revenue**. They justify low-cost reactivation only, not heavy discounts.
+ 
+### 🛒 6. One-time buyers are a large untapped group
+623 customers (32.5%) bought once and produce 7.2% of revenue. Moving even a share of them to a second order is the cheapest growth lever.
+ 
+### 🎆 7. Festive season drives sales
+Oct–Nov account for 26.6% (2024) and 29.5% (2025) of annual revenue. Campaigns for Champions and At Risk customers should start before this window.
+ 
+### 📉 8. Revenue is flat year over year
+₹77.37 lakh in 2024 against ₹77.46 lakh in 2025 (+0.1%). Growth has to come from retention and repeat purchases, not only new customers.
+ 
+### 🛍️ 9. Electronics dominates
+Electronics produce 40.5% of revenue and are the top category in every city, while Books & Stationery produce only 2.4%.
+ 
+### 🏷️ 10. Discounts do not lift order value
+Orders without a discount are worth more than orders with deep discounts, and Champions get the same average discount as everyone else. Discounts should be targeted, not blanket.
+ 
+---
